@@ -14,6 +14,11 @@ export function titleCase(s: string) {
 export const courseCode = (c: { dept: string; number: string }) =>
   c.dept || c.number ? `${c.dept} ${c.number}`.trim() : "—";
 
+export function courseLabel(course: Course): string{
+  if (course.dept || course.number) return courseCode(course);
+  return titleCase(course.title);
+}
+
 export const credits = (c: Course) => c.hours ?? c.expectedHours ?? 0;
 
 export const fmtHours = (n: number) => `${Number.isInteger(n) ? n : n.toFixed(1)}`;

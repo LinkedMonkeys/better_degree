@@ -79,6 +79,7 @@ button { font: inherit; cursor: pointer; }
   display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
   padding: 14px 16px 12px; border-bottom: 1px solid var(--line); flex: none;
 }
+.col-actions {display: flex; gap: 6px;}
 .col-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 12px; }
 .col-title h2 { font-size: 18px; font-weight: 700; }
 

@@ -13,6 +13,13 @@ export interface Item {
   moved: boolean;
 }
 
+// holds the course and its original semester (or unplanned) and its updated semester
+export interface MoveEntry {
+  item: Item;
+  from: string | null;
+  to: string | null;
+}
+
 export type Placement = Record<string, string | null>; // item id -> term (null = unplanned)
 
 export const STATUS_LABEL: Record<CourseStatus, string> = {
@@ -59,4 +66,13 @@ export function applyPlacement(base: Item[], placement: Placement, original: Pla
       moved: term !== original[it.id],
     };
   });
+}
+
+// Lists every semester move to be saved
+export function pendingMoves(items: Item[], original: Placement): MoveEntry[] {
+  return (
+    items
+      .filter((it) => it.moved && it.course.changeUrl !== null)
+      .map((it) => ({ item: it, from: original[it.id], to: it.course.term || null}))
+  );
 }

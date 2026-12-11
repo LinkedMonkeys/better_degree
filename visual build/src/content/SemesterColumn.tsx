@@ -10,13 +10,14 @@ const HEAVY_LOAD = 18; //hours
 const UNPLANNED = "__unplanned";
 
 export function SemesterColumn({
-  items, original, setPlacement, changed, onReset,
+  items, original, setPlacement, changed, onReset, onSave
 }: {
   items: Item[];
   original: Placement;
   setPlacement: (update: (p: Placement) => Placement) => void;
   changed: boolean;
   onReset: () => void;
+  onSave: () => void;
 }) {
   const [futureTerms, setFutureTerms] = useState(() => initialSemesters(original));
   const [dragging, setDragging] = useState<string | null>(null);
@@ -103,7 +104,10 @@ export function SemesterColumn({
       <div className="col-title">
         <h2>By Semester</h2>
         {changed
-          ? <button className="btn ghost small" onClick={onReset}>Reset to portal plan</button>
+          ? <div className="col-actions">
+              <button className="btn ghost small" onClick={onReset}>Reset to portal plan</button>
+              <button className="btn small" onClick={onSave}>Save to portal</button>
+            </div>
           : <span className="muted small">Drag courses to plan them</span>}
       </div>
 

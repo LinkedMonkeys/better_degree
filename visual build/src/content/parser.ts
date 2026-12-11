@@ -30,6 +30,7 @@ export interface Course {
   notRequired: boolean;
   fulfilledBy: Fulfillment[];
   status: CourseStatus;
+  changeUrl: string | null; // Course's Change link for changes to be made
 }
 
 export interface Section {
@@ -167,6 +168,7 @@ export function parseDegreePlan(doc: Document, now: Date = new Date()): DegreePl
         notRequired: false,
         fulfilledBy: [],
         status: "unplanned", // set below, once the note rows (which can say "Not Required") are read
+        changeUrl: cells[0].querySelector<HTMLAnchorElement>("a[href*='mode=Change']")?.href ?? null,
       };
       section.courses.push(last);
       continue;
